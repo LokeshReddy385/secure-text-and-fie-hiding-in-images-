@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Steganography Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="floating-shapes">
+            <div class="aes-key">2B7E151628AED2A6ABF7158809CF4F3C</div>
+            <div class="aes-key">603DEB1015CA71BE2B28AB097EAEF7CF</div>
+            <div class="aes-key">15DBA31F694043B15E0394FE8F2C13E0</div>
+            <div class="aes-key">B6A7F7D9E8C4A2F1D3E5B8C9A1F2E4D6</div>
+            <div class="aes-key">9F8E7D6C5B4A39281726354B6A7F8E9D</div>
+            <div class="aes-key">A1B2C3D4E5F67890FEDCBA0987654321</div>
+            <div class="aes-key">7C8B9A0F1E2D3C4B5A69788796A5B4C3</div>
+            <div class="aes-key">E4F5A6B7C8D9EA0B1C2D3E4F5A6B7C8D</div>
+            <div class="aes-key">3F2E1D0C9B8A7968574635241F0E9D8C</div>
+            <div class="aes-key">8D7C6B5A49382716059E8F7D6C5B4A39</div>
+            <div class="aes-key">C9B8A7F6E5D4C3B2A1908F7E6D5C4B3A</div>
+            <div class="aes-key">5A4B3C2D1E0F9E8D7C6B5A49382716F5</div>
+            <div class="aes-key">F1E2D3C4B5A69788796A5B4C3D2E1F0A</div>
+            <div class="aes-key">6E5D4C3B2A19F8E7D6C5B4A39281706F</div>
+            <div class="aes-key">D2C1B0A9F8E7D6C5B4A39281706F5E4D</div>
+            <div class="aes-key">9A8B7C6D5E4F3A2B1C0D9E8F7A6B5C4D</div>
+            <div class="aes-key">4F3E2D1C0B9A8F7E6D5C4B3A29180F7E</div>
+            <div class="aes-key">B5A4938271605F4E3D2C1B0A9F8E7D6C</div>
+            <div class="aes-key">7E6D5C4B3A29180F7E6D5C4B3A291807</div>
+            <div class="aes-key">C8D9EA0B1C2D3E4F5A6B7C8D9EA0B1C2</div>
+            <div class="aes-key">1A2B3C4D5E6F7890ABCDEF1234567890</div>
+            <div class="aes-key">9E8D7C6B5A4938271605F4E3D2C1B0A9</div>
+            <div class="aes-key">F8E7D6C5B4A39281706F5E4D3C2B1A09</div>
+            <div class="aes-key">2F1E0D9C8B7A69584736251403F2E1D0</div>
+            <div class="aes-key">A9B8C7D6E5F4032190FEDCBA87654321</div>
+            <div class="aes-key">5D4C3B2A19F8E7D6C5B4A39281706F5E</div>
+            <div class="aes-key">E1D0C9B8A7F6958473625140F3E2D1C0</div>
+            <div class="aes-key">8F7E6D5C4B3A29180F7E6D5C4B3A2918</div>
+            <div class="aes-key">C2B1A0F9E8D7C6B5A49382716F5E4D3C</div>
+            <div class="aes-key">6A5B4C3D2E1F0A9B8C7D6E5F4A3B2C1D</div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="back-button">
+            <button onclick="window.location.href='/'" class="btn-back">← Back to Home</button>
+        </div>
+        <header>
+            <h1>Secure Steganography Tool</h1>
+            <p>Hide text and files within images using advanced steganography and AES encryption</p>
+        </header>
+
+        <nav class="tab-nav">
+            <button class="tab-btn active" onclick="showTab('hide')">Hide Data</button>
+            <button class="tab-btn" onclick="showTab('extract')">Extract Data</button>
+            <button class="tab-btn" onclick="showTab('detect')">Detect Hidden Data</button>
+        </nav>
+
+        <!-- Hide Data Tab -->
+        <div id="hide-tab" class="tab-content active">
+            <div class="card">
+                <h2>Hide Secret Data</h2>
+                <form id="hide-form" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}">
+                    <div class="form-group">
+                        <label>Carrier Image (PNG recommended):</label>
+                        <input type="file" id="carrier-image" name="carrier_image" accept="image/*" required>
+                        <div class="file-info" id="carrier-info"></div>
+                        <div class="image-preview" id="carrier-preview"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Data Type:</label>
+                        <select id="data-type" name="data_type" onchange="toggleDataInput()">
+                            <option value="text">Text Message</option>
+                            <option value="file">File Upload</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="text-input">
+                        <label>Secret Text:</label>
+                        <textarea id="secret-text" name="secret_text" placeholder="Enter your secret message..."></textarea>
+                    </div>
+
+                    <div class="form-group hidden" id="file-input">
+                        <label>Secret File:</label>
+                        <input type="file" id="secret-file" name="secret_file">
+                        <div class="file-info" id="secret-info"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password:</label>
+                        <input type="password" id="hide-password" name="password" placeholder="Enter encryption password" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Hide Data</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Extract Data Tab -->
+        <div id="extract-tab" class="tab-content">
+            <div class="card">
+                <h2>Extract Hidden Data</h2>
+                <form id="extract-form" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}">
+                    <div class="form-group">
+                        <label>Steganographic Image:</label>
+                        <input type="file" id="stego-image" name="stego_image" accept="image/*" required>
+                        <div class="file-info" id="stego-info"></div>
+                        <div class="image-preview" id="stego-preview"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password:</label>
+                        <input type="password" id="extract-password" name="password" placeholder="Enter decryption password" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Extract Data</button>
+                </form>
+
+                <div id="extracted-result" class="result-box hidden">
+                    <h3>Extracted Data:</h3>
+                    <div id="extracted-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detect Hidden Data Tab -->
+        <div id="detect-tab" class="tab-content">
+            <div class="card">
+                <h2>Detect Hidden Data</h2>
+                <form id="detect-form" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}">
+                    <div class="form-group">
+                        <label>Image to Analyze:</label>
+                        <input type="file" id="detect-image" name="image" accept="image/*" required>
+                        <div class="file-info" id="detect-info"></div>
+                        <div class="image-preview" id="detect-preview"></div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Analyze Image</button>
+                </form>
+
+                <div id="detection-result" class="result-box hidden">
+                    <h3>Detection Results:</h3>
+                    <div id="detection-content"></div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Loading Overlay -->
+        <div id="loading" class="loading-overlay hidden">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+
+        <!-- Result Messages -->
+        <div id="message" class="message hidden"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

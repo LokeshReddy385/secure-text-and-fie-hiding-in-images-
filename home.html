@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Steganography Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <h1>Secure Steganography</h1>
+        </div>
+        <div class="nav-menu">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#features" class="nav-link">About</a>
+            <a href="#tech" class="nav-link">Technology</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+        <div class="nav-auth">
+            <button onclick="window.location.href='/login'" class="nav-login-btn">Login</button>
+        </div>
+    </nav>
+    
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <h1>Secure Steganography Tool</h1>
+            <p>Advanced Data Hiding System with AES Encryption</p>
+            <button onclick="window.location.href='/login'" class="login-btn">Login to Access</button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="features" id="features">
+            <div class="container">
+                <h2>Project Features</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                       
+                        <h3>Hide Data</h3>
+                        <p>Hide text messages or files within images using advanced LSB steganography combined with AES-256 encryption for maximum security.</p>
+                    </div>
+                    <div class="feature-card">
+                        
+                        <h3>Extract Data</h3>
+                        <p>Extract hidden data from steganographic images with password verification and automatic AES decryption process.</p>
+                    </div>
+                    <div class="feature-card">
+                      
+                        <h3>Detect Hidden Data</h3>
+                        <p>Advanced detection algorithms using statistical analysis, chi-square tests, entropy analysis, and pattern recognition.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tech-stack" id="tech">
+            <div class="container">
+                <h2>Technology Stack</h2>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <h4>Backend</h4>
+                        <ul>
+                            <li>Python 3.7+</li>
+                            <li>Flask Framework</li>
+                            <li>Pillow (Image Processing)</li>
+                            <li>Cryptography (AES Encryption)</li>
+                            <li>NumPy & SciPy</li>
+                        </ul>
+                    </div>
+                    <div class="tech-item">
+                        <h4>Frontend</h4>
+                        <ul>
+                            <li>HTML5 & CSS3</li>
+                            <li>JavaScript (ES6+)</li>
+                            <li>Responsive Design</li>
+                            <li>Modern UI/UX</li>
+                        </ul>
+                    </div>
+                    <div class="tech-item">
+                        <h4>Security</h4>
+                        <ul>
+                            <li>AES-256 Encryption</li>
+                            <li>PBKDF2 Key Derivation</li>
+                            <li>Secure Database Storage</li>
+                            <li>LSB Steganography</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <div class="container">
+                <h2>How It Works</h2>
+                <div class="process-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Upload Image</h3>
+                        <p>Select a carrier image (PNG recommended for lossless storage)</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Add Secret Data</h3>
+                        <p>Enter text message or upload file to hide within the image</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Set Password</h3>
+                        <p>Create strong password for AES-256 encryption protection</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3>Generate Result</h3>
+                        <p>Download steganographic image with hidden encrypted data</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <p>Email: admin@steganography.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+                <p>&copy; 2025 Secure Steganography Tool. Advanced Data Hiding System.</p>
+            </div>
+            <button onclick="window.location.href='/login'" class="footer-login-btn">Access System</button>
+        </div>
+    </footer>
+</body>
+</html>
